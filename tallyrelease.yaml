@@ -19,12 +19,12 @@ units:
 
 # Changes here rebuild every unit (added to the node plugin defaults).
 globalInputs:
-  - .tool-versions
+  - .config/mise.toml
 
 ignore:
   - "*.md"
   - .github/**
-  - .husky/**
+  - .config/hk.pkl
   - .idea/**
   - .editorconfig
   - .gitattributes

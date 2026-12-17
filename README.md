@@ -56,15 +56,20 @@ Yarn 4 monorepo with [Turbo](https://turbo.build/).
 
 ### Prerequisites
 
-- Node.js 24+ (see [`.tool-versions`](.tool-versions))
-- [Corepack](https://nodejs.org/api/corepack.html) enabled (`corepack enable`)
+- [mise](https://mise.jdx.dev/), which installs Node.js, Yarn, hk, shellcheck and shfmt in
+  their pinned versions (see [`.config/mise.toml`](.config/mise.toml))
 - Docker (for hatchet integration tests)
 
 ### Setup
 
 ```bash
-yarn install
+mise install
+mise run setup-dev
 ```
+
+`mise run setup-dev` installs the dependencies and the git hooks. [hk](https://hk.jdx.dev/)
+runs the hooks (`.config/hk.pkl`): formatters and linters on pre-commit, the conventional
+commit format on commit-msg.
 
 For hatchet integration tests, copy the example env file and start the required services:
 
