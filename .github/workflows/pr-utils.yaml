@@ -1,22 +1,54 @@
 name: PR Utils
 
+# No base-branch filter: stacked PRs target another feature branch and still need their commits linted.
 on:
   pull_request:
-    branches:
-      - main
     types:
       - opened
       - edited
       - synchronize
+
+permissions: {}
 
 jobs:
   lint-commits:
     name: Lint commits
     runs-on: ubuntu-latest
     timeout-minutes: 4
+    permissions:
+      contents: read
     steps:
-      - name: Run Commitlint
-        uses: abinnovision/actions@run-commitlint-v1
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      # Installs hk from .config/mise.toml.
+      - uses: abinnovision/actions@setup-tools-v2
+      # Same check as the local commit-msg hook (.config/hk.pkl), run once per commit of the pull request.
+      - name: Lint commit messages
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          status=0
+          for sha in $(git rev-list --no-merges "$BASE_SHA..$HEAD_SHA"); do
+            git log -1 --format=%B "$sha" > "$RUNNER_TEMP/commit-msg"
+            if ! hk run commit-msg "$RUNNER_TEMP/commit-msg"; then
+              echo "::error::Commit $sha does not follow the conventional commit format"
+              status=1
+            fi
+          done
+          exit "$status"
+      # The title becomes the commit subject on a squash merge, so it follows the same rules.
+      - name: Lint pull request title
+        if: ${{ !cancelled() }}
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          printf '%s\n' "$PR_TITLE" > "$RUNNER_TEMP/pr-title"
+          if ! hk run commit-msg "$RUNNER_TEMP/pr-title"; then
+            echo "::error::The pull request title does not follow the conventional commit format"
+            exit 1
+          fi
 
   dependabot:
     name: Dependabot automations

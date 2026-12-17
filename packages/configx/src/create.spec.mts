@@ -129,7 +129,10 @@ describe("create.ts", () => {
 				vi.stubEnv("PORT", "not-a-number");
 				const ConfigClass = configx(
 					z.object({
-						PORT: z.string().transform(Number).pipe(z.number().int().positive()),
+						PORT: z
+							.string()
+							.transform(Number)
+							.pipe(z.number().int().positive()),
 					}),
 				);
 

@@ -17,14 +17,6 @@
 		"start:debug": "dotenv -e .env -- nest start --exec \"node --inspect-brk\" --watch",
 		"start:dev": "dotenv -e .env -- nest start --watch"
 	},
-	"lint-staged": {
-		"{src,test}/**/*.{t,j}s{x,}": [
-			"eslint --fix"
-		],
-		"{{src,test}/**/*,*}.{{t,j}s{x,},json{5,},y{a,}ml,md}": [
-			"prettier --write"
-		]
-	},
 	"prettier": "@abinnovision/prettier-config",
 	"dependencies": {
 		"@abinnovision/nestjs-configx": "workspace:^",

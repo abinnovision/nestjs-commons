@@ -44,9 +44,9 @@ export default function HomePage() {
 					nestjs-commons
 				</h1>
 				<p className="max-w-2xl text-balance text-lg text-fd-muted-foreground">
-					A small family of NestJS packages — configuration,
-					exceptions, workflow orchestration, and shared utilities.
-					Independently versioned, type-safe, and production-tested.
+					A small family of NestJS packages — configuration, exceptions,
+					workflow orchestration, and shared utilities. Independently versioned,
+					type-safe, and production-tested.
 				</p>
 				<div className="mt-2 flex flex-wrap gap-3">
 					<Link

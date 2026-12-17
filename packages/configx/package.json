@@ -52,13 +52,6 @@
 		"test-unit": "vitest --run --coverage --config vitest.config.mts",
 		"test-unit:watch": "vitest --config vitest.config.mts"
 	},
-	"lint-staged": {
-		"src/**/*.ts": [
-			"eslint --fix",
-			"prettier --write"
-		],
-		"*.{json{,5},md,y{,a}ml}": "prettier --write"
-	},
 	"prettier": "@abinnovision/prettier-config",
 	"dependencies": {
 		"@standard-schema/spec": "^1.1.0"

@@ -17,13 +17,6 @@
 		"start:debug": "nest start --exec \"node --inspect-brk\" --watch",
 		"start:dev": "nest start --watch"
 	},
-	"lint-staged": {
-		"src/**/*.ts": [
-			"eslint --fix",
-			"prettier --write"
-		],
-		"*.{json{,5},md,y{,a}ml}": "prettier --write"
-	},
 	"prettier": "@abinnovision/prettier-config",
 	"dependencies": {
 		"@abinnovision/nestjs-configx": "workspace:^",
