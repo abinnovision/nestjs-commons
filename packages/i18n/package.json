@@ -64,8 +64,8 @@
 	},
 	"prettier": "@abinnovision/prettier-config",
 	"dependencies": {
-		"@formatjs/icu-messageformat-parser": "2.11.4",
-		"intl-messageformat": "^10.7.18"
+		"@formatjs/icu-messageformat-parser": "3.5.23",
+		"intl-messageformat": "^12.2.1"
 	},
 	"devDependencies": {
 		"@abinnovision/eslint-config-base": "^3.4.1",
