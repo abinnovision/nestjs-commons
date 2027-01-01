@@ -62,7 +62,7 @@
 		"@arethetypeswrong/core": "^0.18.3",
 		"@swc/core": "^1.16.1",
 		"@types/node": "^26.4.0",
-		"arktype": "^2.2.0",
+		"arktype": "^3.0.11",
 		"eslint": "^10.7.0",
 		"prettier": "^3.8.4",
 		"publint": "^0.3.21",
